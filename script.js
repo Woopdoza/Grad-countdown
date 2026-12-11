@@ -9,3 +9,11 @@ function countdown(targetDate, elementId){
 
     document.getElementById(elementId).textContent = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
 }
+
+const grad = new Date("2027-06-07T00:00:00");
+const vandy = new Date("2027-08-15T00:00:00");
+
+setInterval(function(){
+    countdown(grad, "grad");
+    countdown(vandy, "vandy");
+}, 1000);
