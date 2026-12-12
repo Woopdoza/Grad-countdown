@@ -2,6 +2,14 @@ function countdown(targetDate, elementId){
     const now = new Date();
     const diff = targetDate - now;
 
+    if(diff <= 0){
+      document.getElementById(elementId + "-days").textContent = "🎉";
+      document.getElementById(elementId + "-hours").textContent = "🎉";
+      document.getElementById(elementId + "-minutes").textContent = "🎉";
+      document.getElementById(elementId + "-seconds").textContent = "🎉";
+      return;
+    }
+
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
     const minutes = Math.floor(diff / (1000 * 60)) % 60;
