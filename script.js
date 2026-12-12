@@ -7,13 +7,18 @@ function countdown(targetDate, elementId){
     const minutes = Math.floor(diff / (1000 * 60)) % 60;
     const seconds = Math.floor(diff / 1000) % 60;
 
-    document.getElementById(elementId).textContent = days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+  document.getElementById(elementId + "-days").textContent = days;
+  document.getElementById(elementId + "-hours").textContent = hours;
+  document.getElementById(elementId + "-minutes").textContent = minutes;
+  document.getElementById(elementId + "-seconds").textContent = seconds;
 }
 
 const grad = new Date("2027-06-07T00:00:00");
 const vandy = new Date("2027-08-15T00:00:00");
 
-setInterval(function(){
+function update(){
     countdown(grad, "grad");
-    countdown(vandy, "vandy");
-}, 1000);
+    countdown(vandy, "vandy")
+}
+update();
+setInterval(update, 1000);
